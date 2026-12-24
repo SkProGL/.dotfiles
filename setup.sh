@@ -69,6 +69,9 @@ tmux_configuration(){
 	echo "Update tmux configuration"
 	echo "[${FUNCNAME[0]}]"
 	cp tmux/.tmux.conf "$HOME" || echo "[${FUNCNAME[0]}] copy failed"
+	mkdir -p ~/.tmux/plugins 
+	git clone https://github.com/tmux-plugins/tmux-resurrect ~/.tmux/plugins/tmux-resurrect
+	tmux source-file ~/.tmux.conf
 }
 
 bashrc(){
